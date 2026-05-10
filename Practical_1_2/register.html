@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <style>
+        body {
+            background-color: #f4f7fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #212529;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #0d6efd;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+
+        .form-title {
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0 text-white">
+
+            <h3 class="text-center py-3 border-bottom">
+                Admin Panel
+            </h3>
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="register.html">
+                Register User
+            </a>
+
+            <a href="users.html">
+                View Users
+            </a>
+
+            <a href="list.html">
+                Product List
+            </a>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9 p-4 d-flex align-items-center">
+
+            <div class="register-card">
+
+                <h2 class="text-center form-title">
+                    User Registration Form
+                </h2>
+
+                <form id="registrationForm">
+
+                    <!-- Full Name -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            class="form-control"
+                            placeholder="Enter full name"
+                            required
+                        />
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Enter email"
+                            required
+                        />
+
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            class="form-control"
+                            placeholder="Enter phone number"
+                            required
+                        />
+
+                    </div>
+
+                    <!-- Course -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Course
+                        </label>
+
+                        <select id="course" class="form-select" required>
+
+                            <option value="">
+                                Select Course
+                            </option>
+
+                            <option>BCA</option>
+                            <option>BBA</option>
+                            <option>MCA</option>
+                            <option>MBA</option>
+                            <option>B.Tech</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Enter password"
+                            required
+                        />
+
+                    </div>
+
+                    <!-- Button -->
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+                        Register User
+                    </button>
+
+                </form>
+
+                <!-- View Users -->
+                <div class="text-center mt-3">
+
+                    <a
+                        href="users.html"
+                        class="btn btn-success"
+                    >
+                        View Registered Users
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    // Get form element
+    const form = document.getElementById("registrationForm");
+
+    // Form submit event
+    form.addEventListener("submit", function(event) {
+
+        // Prevent page refresh
+        event.preventDefault();
+
+        // Create user object
+        const user = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            course: document.getElementById("course").value,
+            password: document.getElementById("password").value
+        };
+
+        // Get existing users
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Add new user
+        users.push(user);
+
+        // Save to localStorage
+        localStorage.setItem("users", JSON.stringify(users));
+
+        // AJAX POST Request
+        const xhr = new XMLHttpRequest();
+
+        xhr.open(
+            "POST",
+            "https://jsonplaceholder.typicode.com/posts",
+            true
+        );
+
+        xhr.setRequestHeader(
+            "Content-Type",
+            "application/json;charset=UTF-8"
+        );
+
+        // Response handler
+        xhr.onreadystatechange = function () {
+
+            if (xhr.readyState === 4 && xhr.status === 201) {
+
+                alert("User Registered Successfully!");
+
+                // Reset form
+                form.reset();
+
+                // Redirect
+                window.location.href = "users.html";
+            }
+        };
+
+        // Send data
+        xhr.send(JSON.stringify(user));
+
+    });
+
+</script>
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
